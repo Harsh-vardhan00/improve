@@ -19,7 +19,7 @@ PROVIDERS = {
 }
 ss = st.session_state
 for k, v in {"chats": {}, "cid": None, "pending": None, "store": None, "sig": None,
-             "keys": {}, "models": {}, "status": {}, "off": set(), "notice": None}.items():
+             "api_keys": {}, "models": {}, "status": {}, "off": set(), "notice": None}.items():
     ss.setdefault(k, v)
 
 # ── Conversations ──
@@ -55,8 +55,8 @@ def get_key(name):
     if name in ss.off:
         return ""
     env = PROVIDERS[name][1]
-    if ss.keys.get(name):
-        return ss.keys[name]
+    if ss.api_keys.get(name):
+        return ss.api_keys[name]
     try:
         return st.secrets.get(env) or os.getenv(env, "")
     except Exception:
@@ -155,12 +155,12 @@ with c_api.popover("API Providers", use_container_width=True):
         save = st.form_submit_button("Save & test connection")
     if save:
         if new_key.strip():
-            ss.keys[name] = new_key.strip()
+            ss.api_keys[name] = new_key.strip()
         ss.off.discard(name)
         with st.spinner("Testing…"):
             check(name)
     if st.button("Disconnect", disabled=not get_key(name)):
-        ss.keys.pop(name, None)
+        ss.api_keys.pop(name, None)
         ss.off.add(name)
         ss.status.pop(name, None)
         st.rerun()
