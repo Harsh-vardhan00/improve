@@ -457,7 +457,7 @@ def get_embeddings():
 
 # name: (chat class, key argument, default model, key page, placeholder)
 PROVIDERS = {
-    "Google Gemini": (ChatGoogleGenerativeAI, "google_api_key", "gemini-3.5-flash-lite", "https://aistudio.google.com/apikey", "AIza…"),
+    "Google Gemini": (ChatGoogleGenerativeAI, "google_api_key", "gemini-2.5-flash", "https://aistudio.google.com/apikey", "AIza…"),
     "Groq": (ChatGroq, "api_key", "openai/gpt-oss-120b", "https://console.groq.com/keys", "gsk_…"),
     "OpenAI": (ChatOpenAI, "api_key", "gpt-6-luna", "https://platform.openai.com/api-keys", "sk-…"),
 }
