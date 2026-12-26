@@ -18,3 +18,15 @@ huggingface-hub
 protobuf
 
 google-ai-generativelanguage
+
+
+langchain-community
+langchain-text-splitters
+langchain-google-genai
+
+python-docx
+python-pptx
+openpyxl
+fpdf2>=2.7.6
+requests
+beautifulsoup4
