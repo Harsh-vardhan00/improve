@@ -540,11 +540,12 @@ Answer:"""
 
 
 def get_suggestions(api_key, question, answer):
+    summary = re.sub(r"\[\d+\]", "", answer)[:600]
     prompt = f"""
 Based on the following question and answer from a document, suggest exactly 4 short, insightful follow-up questions (max 8 words each) that a reader might want to ask next.
 
 Original question: {question}
-Answer summary: {re.sub(r"\[\d+\]", "", answer)[:600]}
+Answer summary: {summary}
 
 Return ONLY a JSON array of 4 strings. Example:
 ["What are the key financial metrics?", "Who is responsible for delivery?"]
@@ -989,7 +990,8 @@ header[data-testid="stHeader"] { visibility: hidden !important; background: tran
 /* ── Top-right controls ── */
 .st-key-topbar { position: fixed; top: .7rem; right: 1rem; z-index: 999991; width: auto !important;
     display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: .5rem !important; }
-.st-key-topbar > div { width: auto !important; }
+.st-key-topbar > div, .st-key-topbar .stButton, .st-key-topbar [data-testid="stButton"], .st-key-topbar [data-testid="stLinkButton"],
+.st-key-topbar [data-testid="stElementContainer"] { width: auto !important; flex: 0 0 auto !important; }
 
 /* ── Sidebar ── */
 [data-testid="stSidebar"] { background: var(--panel) !important; border-right: 1px solid var(--border) !important; }
@@ -1056,6 +1058,9 @@ input::placeholder, textarea::placeholder { color: var(--muted) !important; opac
     border-radius: 18px; padding: .75rem 1.05rem .5rem; margin-bottom: .45rem; max-width: min(88%, 760px);
     overflow-wrap: anywhere; box-shadow: 0 1px 2px var(--shadow); animation: pop .22s ease both; gap: .35rem !important;
 }
+/* older Streamlit versions give every widget wrapper a fixed pixel width; make them follow the bubble */
+[class*="st-key-bub_"] > div, [class*="st-key-card_"] > div { width: 100% !important; max-width: 100% !important; }
+[class*="st-key-bub_"] [style*="width"], [class*="st-key-card_"] [style*="width"] { max-width: 100% !important; }
 [class*="st-key-bub_user"] {
     margin-left: auto; width: fit-content; min-width: 96px; background: var(--bubble-user); border-radius: 18px 18px 4px 18px; }
 [class*="st-key-bub_user"], [class*="st-key-bub_user"] * { color: var(--bubble-user-text) !important; }
@@ -1079,7 +1084,8 @@ input::placeholder, textarea::placeholder { color: var(--muted) !important; opac
 
 /* ── Chips (starters, follow-ups) ── */
 [class*="st-key-chips_"] { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; gap: .45rem !important; margin: .2rem 0 .6rem; }
-[class*="st-key-chips_"] > div { width: auto !important; max-width: 100%; }
+[class*="st-key-chips_"] > div, [class*="st-key-chips_"] .stButton, [class*="st-key-chips_"] [data-testid="stButton"],
+[class*="st-key-chips_"] [data-testid="stElementContainer"] { width: auto !important; max-width: 100% !important; flex: 0 1 auto !important; }
 [class*="st-key-chips_"] button { border-radius: 100px !important; }
 [class*="st-key-chips_"] button * { white-space: normal !important; text-align: left; }
 .chips-title { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: .6rem 0 .3rem; }
